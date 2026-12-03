@@ -52,11 +52,36 @@
             border-radius: 20px;
         }
 
+        .badge-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 5px;
+        }
+
+        .badge-row .version-badge {
+            margin-bottom: 0;
+        }
+
+        /* HOLIDAY THEME (temporary) */
+        .holiday-badge {
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            color: #fff;
+            background: linear-gradient(90deg, #a8443b 30%, #3f7a52 70%);
+            border: 1px solid rgba(255,255,255,0.5);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+        }
+
         .tagline {
             font-size: 1rem;
             font-style: italic;
             opacity: 0.85;
-            margin-bottom: 15px;
+            margin-bottom: 40px;
             text-align: center;
             max-width: 280px;
             line-height: 1.2;
@@ -104,7 +129,7 @@
             display: none;
             position: absolute;
             top: -16px;
-            right: -16px;
+            left: -16px;
             height: 38px;
             min-width: 38px;
             padding: 0 8px;
@@ -131,10 +156,10 @@
         .santa-hat {
             position: absolute;
             top: -68px;
-            left: -64px;
+            right: -64px;
             width: 132px;
             height: auto;
-            transform: rotate(-32deg) scaleX(-1);
+            transform: rotate(32deg);
             pointer-events: none;
             z-index: 3;
             filter: drop-shadow(0 3px 4px rgba(0,0,0,0.4));
@@ -267,6 +292,51 @@
             cursor: default;
             transition: border 0.2s;
             box-sizing: border-box;
+        }
+
+        /* --- MECHANICAL REEL SPIN --- */
+        /* Curved-drum shading, shared by the resting reel and the spinning strip so the
+           hand-off at the end of a spin is seamless. */
+        .reel,
+        .spin-window::after {
+            background-image: linear-gradient(to bottom,
+                rgba(0,0,0,0.22) 0%, rgba(0,0,0,0) 28%,
+                rgba(0,0,0,0) 72%, rgba(0,0,0,0.22) 100%);
+        }
+
+        .spin-window {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+            pointer-events: none;
+        }
+
+        .spin-window::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .spin-strip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            will-change: transform;
+        }
+
+        .spin-strip.blurred {
+            filter: url(#reel-vblur);
+        }
+
+        .spin-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .reel-wrapper.selectable .reel {
@@ -576,12 +646,12 @@
             }
             .streak-badge {
                 top: -12px;
-                right: -6px;
+                left: -6px;
             }
             .santa-hat {
-                width: 110px;
-                top: -58px;
-                left: -53px;
+                width: 90px;
+                top: -46px;
+                right: -44px;
             }
             .reel {
                 font-size: 2.2rem;
@@ -657,7 +727,11 @@
     </script>
 
     <h1>Slotsdle</h1>
-    <div class="version-badge">v1</div>
+    <div class="badge-row">
+        <div class="version-badge">v1</div>
+        <!-- HOLIDAY THEME (temporary) -->
+        <div class="holiday-badge">🎄 Holiday Edition</div>
+    </div>
     <div class="tagline">How many times can you spin?</div>
 
     <div class="game-wrapper">
@@ -678,6 +752,13 @@
             </div>
 
             <div class="string-lights" aria-hidden="true"></div>
+
+            <!-- Vertical-only motion blur for spinning reels -->
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+                <filter id="reel-vblur" x="0" y="-20%" width="100%" height="140%">
+                    <feGaussianBlur stdDeviation="0 3"/>
+                </filter>
+            </svg>
 
             <div class="slots">
                 <div id="wrapper1" class="reel-wrapper" onclick="toggleHold(1)">
@@ -1248,24 +1329,73 @@
             setTimeout(() => { leverArm.classList.remove('pulled'); }, 300);
         }
 
+        // Mechanical-style reels: each non-held reel gets a temporary strip overlay that
+        // scrolls down and lands on a pre-chosen symbol. Reels stop left to right. The real
+        // .reel element only gets its final symbol written at the end, so everything that
+        // reads reelN.textContent (payouts, history, save state) is unchanged.
+        const REEL_STOP_TIMES = [1100, 1600, 2100]; // ms; 1st, 2nd, 3rd spinning reel to stop
+        const REEL_SPEED_MS_PER_SYMBOL = 55;       // lower = more symbols fly past
+
         function runSpinAnimation(callback) {
             actionButton.disabled = true;
             lever.classList.add('disabled');
             message.textContent = "Spinning...";
             message.style.color = "#fff";
 
-            let count = 0;
-            const interval = setInterval(() => {
-                if (!heldReels[1]) reel1.textContent = getRandomSymbol();
-                if (!heldReels[2]) reel2.textContent = getRandomSymbol();
-                if (!heldReels[3]) reel3.textContent = getRandomSymbol();
-                count++;
+            const reels = [reel1, reel2, reel3];
+            const spinning = [1, 2, 3].filter(i => !heldReels[i]);
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-                if (count > 15) {
-                    clearInterval(interval);
-                    callback();
-                }
-            }, 100);
+            if (spinning.length === 0 || reduceMotion) {
+                spinning.forEach(i => { reels[i - 1].textContent = getRandomSymbol(); });
+                setTimeout(callback, reduceMotion ? 300 : 0);
+                return;
+            }
+
+            let remaining = spinning.length;
+            spinning.forEach((i, order) => {
+                spinReel(i, reels[i - 1], getRandomSymbol(), REEL_STOP_TIMES[order], () => {
+                    if (--remaining === 0) callback();
+                });
+            });
+        }
+
+        function spinReel(index, reel, finalSymbol, duration, done) {
+            const wrapper = document.getElementById(`wrapper${index}`);
+            const h = reel.offsetHeight;
+
+            // Strip, top to bottom: [filler, FINAL, random..., CURRENT]. It starts showing
+            // CURRENT (last cell) and slides down until FINAL is in the window.
+            const fillerCount = Math.max(8, Math.round(duration / REEL_SPEED_MS_PER_SYMBOL));
+            const cells = [getRandomSymbol(), finalSymbol];
+            for (let k = 0; k < fillerCount; k++) cells.push(getRandomSymbol());
+            cells.push(reel.textContent);
+
+            const win = document.createElement('div');
+            win.className = 'spin-window';
+            win.style.fontSize = getComputedStyle(reel).fontSize;
+            const strip = document.createElement('div');
+            strip.className = 'spin-strip blurred';
+            strip.innerHTML = cells.map(s => `<div class="spin-cell" style="height:${h}px">${s}</div>`).join('');
+            win.appendChild(strip);
+            wrapper.appendChild(win);
+
+            const start = -(cells.length - 1) * h;
+            const end = -h;
+            const overshoot = end + h * 0.14; // slips a little past, then settles back
+            const anim = strip.animate([
+                { transform: `translateY(${start}px)`, easing: 'cubic-bezier(0.2, 0.55, 0.35, 1)' },
+                { transform: `translateY(${overshoot}px)`, offset: 0.88, easing: 'ease-in-out' },
+                { transform: `translateY(${end}px)` }
+            ], { duration, fill: 'forwards' });
+
+            setTimeout(() => strip.classList.remove('blurred'), duration * 0.6);
+
+            anim.onfinish = () => {
+                reel.textContent = finalSymbol;
+                win.remove();
+                done();
+            };
         }
 
         function calculatePayoutState(isRespinMode) {
