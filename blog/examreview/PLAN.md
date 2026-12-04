@@ -23,9 +23,11 @@ A reusable, Kahoot-style live review tool for final exam review sessions. The in
 - Set files (including answers) are public in the repo. That's acceptable: it's an ungraded review.
 - Host and phones both fetch the same set file from GitHub Pages.
 - Choices keep file order and are labeled A/B/C/D on both the projector and the phones.
-- Text in a question block that isn't a recognized field is ignored (solutions are worked on the whiteboard).
+- Everything in a question block after its fields is the prompt, apart from `- [ ]` / `- [x]` choice lines. There is no place for solutions: they're worked on the whiteboard.
 
 ### Format
+
+The full specification is [sets/FORMAT.md](sets/FORMAT.md). In short:
 
 ```markdown
 ---
@@ -72,7 +74,7 @@ answer: true
 
 **Optional per-question fields:** `timer` (seconds; overrides `default_timer`; `0` = no timer), `topic`.
 
-A demo set (`sets/demo/demo.md`) ships with every question type, an equation, and a custom SVG circuit. It doubles as format documentation.
+A demo set (`sets/demo/demo.md`) ships with every question type, an equation, and a custom SVG circuit. Its header is a short cheat sheet. [sets/FORMAT.md](sets/FORMAT.md) is the full reference.
 
 ## Rooms and host auth
 
@@ -98,7 +100,7 @@ Lobby → Open → Locked → Revealed → (Next) → Open → … → Final
 
 - **Lobby:** big QR code (encodes URL + room code), the URL and room code in large text as a fallback, and nicknames appearing as people join.
 - **Open:** the question shows on the projector **and** the phones (text, equations, figures). Students can change answers until lock. The projector shows a live "11/16 answered" count and "All in ✓" when everyone has answered (it does not auto-lock).
-  - Timer: per-question/default countdown with **+15 s** and **Lock now** buttons. Auto-locks at 0. Questions with no timer stay open until manually locked.
+  - Timer: per-question/default countdown with **+10 s** and **Lock now** buttons. Auto-locks at 0. Questions with no timer stay open until manually locked.
 - **Locked (pause screen):** "⏱ Time's up, 14/16 answered." No answer is shown. Waits for the host to click **Reveal**.
 - **Revealed:**
   - Projector: correct answer highlighted, bar chart of picks per option (MC/TF) or the 5 most common wrong values (numeric), % correct, full leaderboard.

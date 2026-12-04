@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 0 1060 570" width="1060" height="570" font-family="'Times New Roman', serif" font-size="20" fill="#111">
+<g transform="translate(0,0)">
+<g fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"><path d="M265 65 H105 V290 M105 314 V547 H265"/><path d="M265 65 V120 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 V225"/><path d="M265 90 H425 V198 H265"/><path d="M265 225 V280 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 V383"/><path d="M265 250 H425 V358 H265"/><path d="M265 383 V440 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 V547"/><path d="M265 410 H425 V518 H265"/></g>
+<g stroke="#111" stroke-width="2"><path d="M83 290 H127 M94 298 H116 M83 306 H127 M94 314 H116"/></g>
+<text x="74" y="309" text-anchor="end">9 V</text>
+<rect x="163" y="47" width="44" height="36" rx="8" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="185" y="72" text-anchor="middle" font-weight="bold">A</text>
+<text x="185" y="30" text-anchor="middle">30 mA</text>
+<rect x="407" y="126" width="36" height="36" rx="8" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="425" y="151" text-anchor="middle" font-weight="bold">V</text>
+<text x="455" y="151">1.7 V</text>
+<text x="281" y="151" font-style="italic">R<tspan font-size="14" dy="5" font-style="normal">1</tspan></text>
+<rect x="407" y="286" width="36" height="36" rx="8" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="425" y="311" text-anchor="middle" font-weight="bold">V</text>
+<text x="455" y="311">3.2 V</text>
+<text x="281" y="311" font-style="italic">R<tspan font-size="14" dy="5" font-style="normal">2</tspan></text>
+<rect x="407" y="446" width="36" height="36" rx="8" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="425" y="471" text-anchor="middle" font-weight="bold">V</text>
+<text x="455" y="471">4.1 V</text>
+<text x="281" y="471" font-style="italic">R<tspan font-size="14" dy="5" font-style="normal">3</tspan></text>
+<circle cx="265" cy="65" r="4" fill="#111"/><text x="275" y="59">A</text>
+<circle cx="265" cy="225" r="4" fill="#111"/><text x="275" y="232">B</text>
+<circle cx="265" cy="383" r="4" fill="#111"/><text x="275" y="390">C</text>
+<circle cx="265" cy="547" r="4" fill="#111"/><text x="275" y="554">D</text>
+</g>
+<g transform="translate(495,0)">
+<g fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"><path d="M265 65 H105 V290 M105 314 V547 H265"/><path d="M265 65 V120 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 V225"/><path d="M265 90 H425 V198 H265"/><path d="M265 225 V280 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 V383"/><path d="M265 250 H425 V358 H265"/><path d="M265 383 V440 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 V547"/><path d="M265 410 H425 V518 H265"/></g>
+<g stroke="#111" stroke-width="2"><path d="M83 290 H127 M94 298 H116 M83 306 H127 M94 314 H116"/></g>
+<text x="74" y="309" text-anchor="end">9 V</text>
+<rect x="163" y="47" width="44" height="36" rx="8" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="185" y="72" text-anchor="middle" font-weight="bold">A</text>
+<text x="185" y="30" text-anchor="middle">0 mA</text>
+<rect x="407" y="126" width="36" height="36" rx="8" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="425" y="151" text-anchor="middle" font-weight="bold">V</text>
+<text x="455" y="151">9 V</text>
+<text x="281" y="151" font-style="italic">R<tspan font-size="14" dy="5" font-style="normal">1</tspan></text>
+<rect x="407" y="286" width="36" height="36" rx="8" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="425" y="311" text-anchor="middle" font-weight="bold">V</text>
+<text x="455" y="311">0 V</text>
+<text x="281" y="311" font-style="italic">R<tspan font-size="14" dy="5" font-style="normal">2</tspan></text>
+<rect x="407" y="446" width="36" height="36" rx="8" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="425" y="471" text-anchor="middle" font-weight="bold">V</text>
+<text x="455" y="471">0 V</text>
+<text x="281" y="471" font-style="italic">R<tspan font-size="14" dy="5" font-style="normal">3</tspan></text>
+<circle cx="265" cy="65" r="4" fill="#111"/><text x="275" y="59">A</text>
+<circle cx="265" cy="225" r="4" fill="#111"/><text x="275" y="232">B</text>
+<circle cx="265" cy="383" r="4" fill="#111"/><text x="275" y="390">C</text>
+<circle cx="265" cy="547" r="4" fill="#111"/><text x="275" y="554">D</text>
+</g>
+</svg>

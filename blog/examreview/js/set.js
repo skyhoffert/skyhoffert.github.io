@@ -1,4 +1,4 @@
-// Question sets: loading, parsing, rendering, grading, stats. Format documented in PLAN.md and sets/demo/demo.md.
+// Question sets: loading, parsing, rendering, grading, stats. Format documented in sets/FORMAT.md.
 //
 // Answer shapes (stored as jsonb):
 //   single / tf : choice index (number)
@@ -65,8 +65,8 @@ function parseQuestion(block, index, defaultTimer, warnings) {
     const choices = [];
     const body = [];
     for (const line of lines.slice(j)) {
-        const m = line.match(/^\s*[-*]\s+\[( |x|X)\]\s+(.*)$/);
-        if (m) choices.push({ text: m[2].trim(), correct: m[1] !== ' ' });
+        const m = line.match(/^\s*[-*]\s+\[( |x|X)\](?:\s+(.*))?$/); // "- [ ]" alone = empty choice (just its letter)
+        if (m) choices.push({ text: (m[2] || '').trim(), correct: m[1] !== ' ' });
         else body.push(line);
     }
 
@@ -96,8 +96,8 @@ function parseQuestion(block, index, defaultTimer, warnings) {
         q.choices = choices;
         const n = choices.filter(c => c.correct).length;
         if (choices.length < 2) warnings.push(`${where}: needs at least 2 choices ("- [ ] text" / "- [x] text").`);
-        if (type === 'single' && n !== 1) warnings.push(`${where}: single-answer question has ${n} correct choices marked.`);
-        if (type === 'multi' && n < 1) warnings.push(`${where}: no correct choices marked with [x].`);
+        // single with several [x] (only via explicit "type: single"): picking any one of them is correct
+        if (n < 1) warnings.push(`${where}: no correct choices marked with [x].`);
     } else if (type === 'tf') {
         const ans = (fields.answer || '').toLowerCase();
         if (ans !== 'true' && ans !== 'false') warnings.push(`${where}: tf question needs "answer: true" or "answer: false".`);
@@ -209,7 +209,7 @@ export function grade(q, a) {
         const got = [...new Set(a)].sort((x, y) => x - y);
         return got.length === want.length && got.every((v, k) => v === want[k]);
     }
-    return want.length === 1 && a === want[0];
+    return want.includes(a); // single/tf: any marked choice counts
 }
 
 // Human-readable answer text: "B", "A, C", "4.7 kΩ"

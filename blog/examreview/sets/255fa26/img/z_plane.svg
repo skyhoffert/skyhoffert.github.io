@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400" width="420" height="400" font-family="Helvetica, Arial, sans-serif" font-size="22">
+  <!-- Z = 6 + j8, 35 px per ohm, origin at (60, 340) -->
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#888"/>
+    </marker>
+  </defs>
+
+  <!-- axes -->
+  <g stroke="#888" stroke-width="2" fill="none">
+    <path d="M30 340 H390" marker-end="url(#ah)"/>
+    <path d="M60 370 V25" marker-end="url(#ah)"/>
+  </g>
+
+  <!-- segments -->
+  <g stroke="#111" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M60 340 H270"/>
+    <path d="M270 340 V60"/>
+    <path d="M60 340 L270 60"/>
+  </g>
+  <!-- angle -->
+  <path d="M110 340 A50 50 0 0 0 90 300" stroke="#111" stroke-width="2.5" fill="none"/>
+
+  <!-- point Z -->
+  <circle cx="270" cy="60" r="7" fill="#111"/>
+  <text x="285" y="66" font-size="26" font-style="italic">Z</text>
+
+  <!-- labels -->
+  <g font-size="30" font-weight="bold" text-anchor="middle">
+    <text x="165" y="378">A</text>
+    <text x="140" y="185">B</text>
+    <text x="298" y="210">C</text>
+    <text x="130" y="324">D</text>
+  </g>
+</svg>

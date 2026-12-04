@@ -307,7 +307,7 @@ function answerText(qq, a) {
 
 function correctText(qq) {
     if (qq.type === 'numeric') return formatEng(qq.answer, qq.units);
-    return correctIndices(qq).map(i => qq.type === 'tf' ? qq.choices[i].text : `${letter(i)}: ${renderInline(qq.choices[i].text, set.base)}`).join('<br>');
+    return correctIndices(qq).map(i => qq.type === 'tf' ? qq.choices[i].text : (qq.choices[i].text ? `${letter(i)}: ${renderInline(qq.choices[i].text, set.base)}` : letter(i))).join('<br>');
 }
 
 function renderLocked() {

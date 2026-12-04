@@ -4,6 +4,9 @@ import {
     describeAnswer, describeCorrect, formatEng, letter,
 } from './set.js';
 import * as sound from './sound.js';
+import { enableZoom } from './zoom.js';
+
+enableZoom();
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -434,7 +437,7 @@ function renderControls() {
     } else if (room.state === 'open') {
         items.push(btn('🔒 Lock now', lock, 'primary'));
         items.push(room.timer_ends_at
-            ? btn('+15 s', () => H.addTime(15))
+            ? btn('+10 s', () => H.addTime(10))
             : btn(`⏱ Start ${set.defaultTimer || 30}s timer`, () => H.addTime(set.defaultTimer || 30)));
     } else if (room.state === 'locked') {
         items.push(btn('Reveal answer ▶', reveal, 'primary'));

@@ -306,3 +306,63 @@ body.sim { padding: 1.5em; max-width: 50em; margin: 0 auto; }
 .sim .row { display: flex; gap: 0.8em; align-items: end; flex-wrap: wrap; margin-bottom: 1em; }
 .sim label { display: flex; flex-direction: column; gap: 0.3em; font-size: 0.85em; color: var(--muted); }
 .sim .log { background: var(--panel); border-radius: var(--radius); padding: 0.8em; height: 60vh; overflow: auto; font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; white-space: pre-wrap; }
+
+
+
+/* ### PREVIEW ### */
+
+.preview .topbar input[type=text], .preview .topbar #set-path, .preview .topbar #set-pick { padding: 0.3em 0.6em; font-size: 0.9em; }
+.preview .topbar label { display: flex; align-items: center; gap: 0.3em; white-space: nowrap; }
+.preview .controls select { padding: 0.4em 0.6em; max-width: 30em; }
+.preview .correct-answer { margin-top: 0.6em; }
+.pv-card { background: var(--panel); border-radius: var(--radius); padding: 1em 1.2em; margin: 1em 0; cursor: pointer; }
+.pv-card:hover { outline: 2px solid var(--line); }
+.pv-card .md img { max-height: 30vh; }
+.pv-key { background: var(--good); color: #062b12; font-weight: 800; border-radius: 999px; padding: 0.2em 0.8em; font-size: 0.8em; }
+.pv-key .katex { font-size: 1em; }
+.tile.pv-correct::after { content: "✓"; position: absolute; right: 0.6em; top: 0.3em; font-weight: 900; font-size: 1.2em; }
+
+
+
+/* ### IMAGE ZOOM (js/zoom.js) ### */
+
+.md img { cursor: zoom-in; }
+.zoom {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: rgba(10, 6, 24, 0.92);
+    cursor: zoom-out;
+    animation: pop 0.15s ease;
+}
+.zoom img {
+    width: 96vw;
+    height: 92vh;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px;
+}
+.zoom-hint { position: absolute; bottom: 0.6em; color: var(--muted); font-size: 14px; }
+
+.imgbox { display: block; width: fit-content; max-width: 100%; margin: 0.6em auto; }
+.imgbox img { margin: 0 auto; }
+.imgdrag {
+    display: block;
+    height: 14px;
+    margin-top: 2px;
+    border-radius: 7px;
+    cursor: ns-resize;
+    touch-action: none;
+    background: radial-gradient(circle, var(--muted) 1.5px, transparent 2px) center / 10px 14px repeat-x;
+    background-size: 10px 14px;
+    background-position: center;
+    opacity: 0.6;
+    width: 80px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.imgbox:hover .imgdrag, .resizing .imgdrag { opacity: 1; background-color: var(--panel-2); }
+body.resizing, body.resizing * { cursor: ns-resize !important; user-select: none; }

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 460" width="700" height="460" font-family="Times New Roman, serif">
+  <!-- Scope input model (R || C to ground, as in lab 8) behind four coupling options. C (series capacitor) is AC coupling. -->
+  <g transform="translate(0,0)">
+    <rect x="2" y="2" width="336" height="216" rx="10" fill="none" stroke="#ccc" stroke-width="2"/>
+    <text x="16" y="36" font-size="28" font-weight="bold">A</text>
+    <g fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 70 H318"/>
+      <path d="M190 70 V97.5 L180 101.7 L200 110.0 L180 118.3 L200 126.7 L180 135.0 L200 143.3 L190 147.5 V175"/><path d="M260 70 V115.5 M260 129.5 V175"/><path d="M242 115.5 H278 M242 129.5 H278" stroke-width="4"/><path d="M34 175 H318"/><circle cx="190" cy="70" r="3.5" fill="#111"/><circle cx="190" cy="175" r="3.5" fill="#111"/><circle cx="260" cy="70" r="3.5" fill="#111"/><circle cx="260" cy="175" r="3.5" fill="#111"/><circle cx="318" cy="70" r="4" fill="#111"/><circle cx="318" cy="175" r="4" fill="#111"/>
+      <circle cx="28" cy="70" r="6" fill="#fff"/><circle cx="28" cy="175" r="6" fill="#fff"/>
+    </g>
+    <text x="16" y="205" font-size="17" fill="#555">to probe</text>
+    <text x="330" y="205" font-size="17" fill="#555" text-anchor="end">to scope internals</text>
+  </g>
+  <g transform="translate(360,0)">
+    <rect x="2" y="2" width="336" height="216" rx="10" fill="none" stroke="#ccc" stroke-width="2"/>
+    <text x="16" y="36" font-size="28" font-weight="bold">B</text>
+    <g fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 70 H68 M138 70 H318"/><path d="M78 70 L82.2 60 L90.5 80 L98.8 60 L107.2 80 L115.5 60 L123.8 80 L128 70"/><path d="M68 70 H78 M128 70 H138"/>
+      <path d="M190 70 V97.5 L180 101.7 L200 110.0 L180 118.3 L200 126.7 L180 135.0 L200 143.3 L190 147.5 V175"/><path d="M260 70 V115.5 M260 129.5 V175"/><path d="M242 115.5 H278 M242 129.5 H278" stroke-width="4"/><path d="M34 175 H318"/><circle cx="190" cy="70" r="3.5" fill="#111"/><circle cx="190" cy="175" r="3.5" fill="#111"/><circle cx="260" cy="70" r="3.5" fill="#111"/><circle cx="260" cy="175" r="3.5" fill="#111"/><circle cx="318" cy="70" r="4" fill="#111"/><circle cx="318" cy="175" r="4" fill="#111"/>
+      <circle cx="28" cy="70" r="6" fill="#fff"/><circle cx="28" cy="175" r="6" fill="#fff"/>
+    </g>
+    <text x="16" y="205" font-size="17" fill="#555">to probe</text>
+    <text x="330" y="205" font-size="17" fill="#555" text-anchor="end">to scope internals</text>
+  </g>
+  <g transform="translate(0,240)">
+    <rect x="2" y="2" width="336" height="216" rx="10" fill="none" stroke="#ccc" stroke-width="2"/>
+    <text x="16" y="36" font-size="28" font-weight="bold">C</text>
+    <g fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 70 H68 M138 70 H318"/><path d="M68 70 H96.0 M110.0 70 H138"/><path d="M96.0 52 V88 M110.0 52 V88" stroke-width="4"/>
+      <path d="M190 70 V97.5 L180 101.7 L200 110.0 L180 118.3 L200 126.7 L180 135.0 L200 143.3 L190 147.5 V175"/><path d="M260 70 V115.5 M260 129.5 V175"/><path d="M242 115.5 H278 M242 129.5 H278" stroke-width="4"/><path d="M34 175 H318"/><circle cx="190" cy="70" r="3.5" fill="#111"/><circle cx="190" cy="175" r="3.5" fill="#111"/><circle cx="260" cy="70" r="3.5" fill="#111"/><circle cx="260" cy="175" r="3.5" fill="#111"/><circle cx="318" cy="70" r="4" fill="#111"/><circle cx="318" cy="175" r="4" fill="#111"/>
+      <circle cx="28" cy="70" r="6" fill="#fff"/><circle cx="28" cy="175" r="6" fill="#fff"/>
+    </g>
+    <text x="16" y="205" font-size="17" fill="#555">to probe</text>
+    <text x="330" y="205" font-size="17" fill="#555" text-anchor="end">to scope internals</text>
+  </g>
+  <g transform="translate(360,240)">
+    <rect x="2" y="2" width="336" height="216" rx="10" fill="none" stroke="#ccc" stroke-width="2"/>
+    <text x="16" y="36" font-size="28" font-weight="bold">D</text>
+    <g fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 70 H68 M138 70 H318"/><path d="M80 70 L83.8 60 L91.5 80 L99.2 60 L106.8 80 L114.5 60 L122.2 80 L126 70"/><path d="M68 70 H80 M126 70 H138"/><path d="M68 70 V108 M138 70 V108"/><path d="M68 108 H96.0 M110.0 108 H138"/><path d="M96.0 90 V126 M110.0 90 V126" stroke-width="4"/><circle cx="68" cy="70" r="3.5" fill="#111"/><circle cx="138" cy="70" r="3.5" fill="#111"/>
+      <path d="M190 70 V97.5 L180 101.7 L200 110.0 L180 118.3 L200 126.7 L180 135.0 L200 143.3 L190 147.5 V175"/><path d="M260 70 V115.5 M260 129.5 V175"/><path d="M242 115.5 H278 M242 129.5 H278" stroke-width="4"/><path d="M34 175 H318"/><circle cx="190" cy="70" r="3.5" fill="#111"/><circle cx="190" cy="175" r="3.5" fill="#111"/><circle cx="260" cy="70" r="3.5" fill="#111"/><circle cx="260" cy="175" r="3.5" fill="#111"/><circle cx="318" cy="70" r="4" fill="#111"/><circle cx="318" cy="175" r="4" fill="#111"/>
+      <circle cx="28" cy="70" r="6" fill="#fff"/><circle cx="28" cy="175" r="6" fill="#fff"/>
+    </g>
+    <text x="16" y="205" font-size="17" fill="#555">to probe</text>
+    <text x="330" y="205" font-size="17" fill="#555" text-anchor="end">to scope internals</text>
+  </g>
+</svg>
