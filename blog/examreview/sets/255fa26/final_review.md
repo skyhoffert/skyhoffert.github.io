@@ -59,6 +59,18 @@ Which statistic is pulled the most by a single outlier?
 - [ ] Mode
 - [ ] Number of readings
 
+## Q: Loading effect
+type: single
+timer: 30
+topic: Loading
+
+What is the loading effect?
+
+- [ ] The DMM's battery adds a small voltage to the circuit
+- [x] The DMM's internal resistance becomes part of the circuit and changes it
+- [ ] The DMM's readings drift as it warms up
+- [ ] The DMM can't display values that are too large for its range
+
 ## Q: Inductor energy storage
 type: tf
 answer: false
@@ -476,3 +488,17 @@ Calibration compares an instrument against what?
 - [x] An agreed upon standard
 - [ ] The manufacturer's datasheet
 - [ ] A second instrument of the same model
+
+## Q: Sensitive readings
+type: single
+timer: 30
+topic: Noise
+
+You make a very sensitive voltage measurement, and the last digits keep changing up and down a little at random.
+
+What is the reason for the changing digits?
+
+- [ ] Ripple
+- [ ] Ringing
+- [x] Thermal noise
+- [ ] Components getting hot

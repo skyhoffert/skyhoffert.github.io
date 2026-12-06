@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" width="620" height="260" font-family="Helvetica, Arial, sans-serif" font-size="26">
+  <!-- 12-2 NM cable: yellow jacket, A = white (neutral), B = bare copper (ground), C = black (hot) -->
+  <g fill="none" stroke-linecap="butt">
+    <!-- A: white wire (outline, then fill) -->
+    <path d="M270 112 C 360 112, 390 50, 480 50" stroke="#555" stroke-width="18"/>
+    <path d="M270 112 C 360 112, 390 50, 480 50" stroke="#fafafa" stroke-width="13"/>
+    <path d="M480 50 H530" stroke="#b5651d" stroke-width="7"/>
+
+    <!-- C: black wire -->
+    <path d="M270 148 C 360 148, 390 210, 480 210" stroke="#111" stroke-width="18"/>
+    <path d="M270 148 C 360 148, 390 210, 480 210" stroke="#2a2a2a" stroke-width="13"/>
+    <path d="M480 210 H530" stroke="#b5651d" stroke-width="7"/>
+
+    <!-- B: bare copper ground -->
+    <path d="M270 130 H530" stroke="#7a3f0e" stroke-width="9"/>
+    <path d="M270 130 H530" stroke="#c87533" stroke-width="6"/>
+  </g>
+
+  <!-- cable jacket -->
+  <rect x="10" y="98" width="270" height="64" rx="12" fill="#f2c94c" stroke="#8a6d12" stroke-width="2.5"/>
+  <ellipse cx="278" cy="130" rx="6" ry="31" fill="#d9ad2b" stroke="#8a6d12" stroke-width="2"/>
+  <text x="140" y="138" text-anchor="middle" font-size="15" fill="#6b5410" letter-spacing="1">NM-B 12-2 W/G 600V</text>
+
+  <!-- labels -->
+  <g font-weight="bold" fill="#111">
+    <text x="545" y="59">A</text>
+    <text x="545" y="139">B</text>
+    <text x="545" y="219">C</text>
+  </g>
+</svg>
