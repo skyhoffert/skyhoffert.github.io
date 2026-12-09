@@ -172,6 +172,20 @@ A $10\ V$ source drives two $1\ M\Omega$ resistors in series.  A DMM with $10\ M
 
 What does it read?
 
+## Q: Real ammeter reading
+type: single
+timer: 120
+topic: Loading
+
+A $1\ V$ source drives a $95\ \Omega$ resistor.  An ammeter with $10\ \Omega$ internal resistance measures the current.
+
+What does it read?
+
+- [x] $9.52\ mA$
+- [ ] $10.5\ mA$
+- [ ] $11.8\ mA$
+- [ ] $111\ mA$
+
 ## Q: Probe compensation
 type: tf
 answer: false
@@ -431,9 +445,10 @@ timer: 60
 topic: Temperature
 
 A Type K thermocouple reads $8.500\ mV$. The cold junction is at room
-temperature, 20 °C.
+temperature, 20 °C.  Its lookup table gives the temperature offset from the
+cold junction for different voltage readings.
 
-| Relative Temperature | Voltage |
+| Temp. offset | Voltage |
 |---|---|
 | 200 °C | 8.138 mV |
 | 205 °C | 8.338 mV |
@@ -448,6 +463,27 @@ About what temperature is the thermocouple at?
 - [ ] 209 °C
 - [ ] 226 °C
 - [x] 229 °C
+
+## Q: Thermocouple calibration
+type: single
+timer: 60
+topic: Temperature
+
+A thermocouple's cold junction is at room temperature, 20 °C.  To calibrate it, it is held on two reference targets.
+
+| Target | Reading |
+|---|---|
+| 0 °C | −1.0 mV |
+| 100 °C | 4.0 mV |
+
+$$T = T_1 + (V - V_1)\times\frac{T_2 - T_1}{V_2 - V_1}$$
+
+Assume it is linear.  What temperature is the thermocouple at when it reads $1.5\ mV$?
+
+- [ ] 10 °C
+- [ ] 30 °C
+- [x] 50 °C
+- [ ] 70 °C
 
 ## Q: RTD vs. temperature
 type: single
