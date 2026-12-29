@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>How a Dead Coin Battery Took Out a Fast and Furious: Drift Arcade Machine</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+        .post { max-width: 800px; }
+        .post p, .post li { font-size: 16px; line-height: 1.5; }
+        .post strong { font-size: inherit; }
+        .post code, .post pre { font-family: Consolas, "Courier New", monospace; }
+        .post code { background-color: #222; padding: 1px 4px; }
+        .post pre { background-color: #222; padding: 12px; overflow-x: auto; }
+        .post pre code { padding: 0; }
+        .post a { text-decoration: underline; }
+        .post table { border-collapse: collapse; margin: 12px 0; }
+        .post th, .post td { border: 1px solid #555; padding: 6px 10px; text-align: left; vertical-align: top; font-size: 16px; }
+        .post th { background-color: #222; }
+        .post h3 { margin-top: 24px; }
+        .post .note { color: #bbb; }
+    </style>
+
+    <script data-ad-client="ca-pub-4496939647071346" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+</head>
+<body>
+    <p><a href="../../blog.html">Back</a></p>
+
+    <div class="spacer-40"></div>
+
+    <h1>How a Dead Coin Battery Took Out a Fast and Furious: Drift Arcade Machine</h1>
+    <hr>
+
+    <div class="spacer-20"></div>
+    <i>Sky Hoffert</i><br>
+    <i>December 29, 2026</i>
+    <div class="spacer-20"></div>
+
+    <div class="post">
+
+    <p>
+    My dad has a sit-down <i>The Fast and the Furious: Drift</i> arcade machine, the 2007 Raw Thrills one most people call Tokyo Drift. One day it stopped working. I was home for the holidays this year and several of us wanted to get the machine working again so we could try to beat eachother's high scores. I figured I could get it working if I started digging in.
+    </p>
+    <p>
+    Inside is an ordinary Dell desktop running Windows XP Embedded, wired to a few custom boards. I'm good with computers so I was now confident I could figure out what was going on. Especially considering a lot of the work can be done with AI tools that can search for issues and fixes.
+    </p>
+
+    <h2>The battery</h2>
+    <p>
+    The screen was stuck on a startup error, and one line gave it away: "System battery voltage is low."
+    </p>
+    <p>
+    The coin battery on the motherboard had died, so the PC had forgotten its settings. It thought it had a floppy drive. It wanted a keyboard. It was waiting for someone to press F1 on a machine that has a steering wheel.
+    </p>
+    <p>
+    The desktop is very easy to remove, just 4 screws and unplug everything from the back. I took a picture so I knew where to plug things back in when I put it back. I put in a new CR2032, fixed the settings in the BIOS, and Windows started.
+    </p>
+
+    <h2>The game that would not load</h2>
+    <p>
+    Then it sat there on a screen that said "Loading... Please Wait". It turned out that was just the desktop wallpaper.
+    </p>
+    <p>
+    I found the game's error log, which led to a program called <code>sdaemon.exe</code>. Running it gave an error about a missing file, <code>granny2.dll</code>. The file was not missing at all. The game just had to be started from its own folder. Two lines in a startup file fixed that:
+    </p>
+<pre><code>cd /d C:\rawart
+C:\WINDOWS\system32\sdaemon.exe</code></pre>
+    <p>
+    It worked, and I was very excited for about ten minutes.
+    </p>
+
+    <h2>The black screen</h2>
+    <p>
+    Then the screen went black, about two minutes after I left the game. I was alt-tabbing out of the game to check cmd prompt and stuff like that, and couldn't easily get back into the game by alt-tabbing. Arcade cabinets have a watchdog, a circuit that resets the PC if the game stops responding. It was doing exactly what it was built to do. That one was easy to figure out: stop leaving the game.
+    </p>
+    <p>
+    The harder problem was that the PC would not turn on with the cabinet switch at all. I swapped monitors and pulled the PC out of the cabinet. With Raw Thrills' power adapter removed, it booted fine from the front power switch. With the adapter in, it would not boot at all.
+    </p>
+    <p>
+    The culprit was another BIOS setting. The PC was set to turn on only when someone pressed the power button on the front of the Dell. In the cabinet, nobody presses that button. Raw Thrills put an adapter on the motherboard's power connector so it can also feed their I/O board, and the front power button is not wired up through it. The PC is supposed to turn on by itself when the cabinet switch gives it power. Without the adapter, the front switch was connected again, which is why it booted that way.
+    </p>
+    <p>
+    Once I set the BIOS to turn the PC on whenever power comes back, it started with the cabinet switch every time.
+    </p>
+
+    <h2>The sound</h2>
+    <p>
+    The last problem took the longest. The game ran, but silently, and Windows insisted "There are no active mixer devices available" while also reporting that the sound chip was working properly.
+    </p>
+    <p>
+    When the battery died, the sound chip came back with a slightly different ID. Windows decided it was new hardware and installed a second copy, with the old one still hiding in the background.
+    </p>
+    <p>
+    I tried a lot of things that did not work. The way out was to remove both copies and let Windows set up the sound chip again. The original Dell audio installer was also still sitting on the drive, left there by Raw Thrills.
+    </p>
+    <p>
+    Just before 11 that night, the volume sliders finally appeared. I ran a race with the sound on, and it was fantastic.
+    </p>
+
+    <h2>What I learned</h2>
+    <ul>
+        <li><strong>Start with the cheap part.</strong> As far as I can tell, all of this traces back to a coin battery that costs a couple of dollars.</li>
+        <li><strong>Read the logs.</strong> The game's own error log told me which program to run.</li>
+        <li><strong>Notice what repeats.</strong> "It dies two minutes after I close the game" was worth more than any amount of swapping parts.</li>
+        <li><strong>Ask what is different.</strong> The PC booted without the adapter and not with it. The difference was the power button.</li>
+        <li><strong>Back up before you experiment.</strong> That old hard drive is now the weakest part of the machine.</li>
+    </ul>
+
+    <p>
+    If you have one of these cabinets, the full steps, commands and error messages are in the <a href="#repair-notes">repair notes</a> below. They are also on <a href="https://github.com/skyhoffert/skyhoffert.github.io/blob/master/blog/fast-and-furious-drift-repair/fast-and-furious-drift-repair.md">GitHub</a>.
+    </p>
+    <p>
+    I'm now toying with two ideas: swapping the old PC for a modern Linux machine, or writing my own mods for the game, like new tracks or cars. Either one is going to take more than a couple days though...
+    </p>
+
+    <div class="spacer-40"></div>
+    <hr>
+
+    <h2 id="repair-notes">Repair notes</h2>
+    <p>
+    How I got a sit-down <i>The Fast and the Furious: Drift</i> cabinet (Raw Thrills, 2007, often called "Tokyo Drift") running again, with sound, after its CMOS battery died.
+    </p>
+    <p>
+    <strong>Short version:</strong> the coin battery on the Dell motherboard went flat and the BIOS forgot its settings. That stopped the PC at a boot error, and it also left Windows XP Embedded with a broken sound setup. A new CR2032, a few BIOS settings, a startup file and a clean reinstall of the SigmaTel audio device fixed it.
+    </p>
+    <p class="note">
+    These are notes from one machine, not official documentation. Yours may differ.
+    </p>
+
+    <h3>Find your symptom</h3>
+    <table>
+        <tr><th>What you see</th><th>Go to</th></tr>
+        <tr><td>"System battery voltage is low", "CMOS Time Not Set", "Diskette drive 0 seek failure", "Keyboard Failure"</td><td><a href="#battery-bios">1. Battery and BIOS</a></td></tr>
+        <tr><td>Windows desktop with the Raw Thrills "Loading... Please Wait" background, and the game never starts</td><td><a href="#game-start">2. Game does not start</a></td></tr>
+        <tr><td>"This application has failed to start because granny2.dll was not found"</td><td><a href="#game-start">2. Game does not start</a></td></tr>
+        <tr><td>Screen goes black a couple of minutes after the game closes</td><td><a href="#watchdog">3. Black screen</a></td></tr>
+        <tr><td>The PC boots without the cabinet's power adapter, but not with it</td><td><a href="#power-on">3. Black screen</a></td></tr>
+        <tr><td>No sound, and "There are no active mixer devices available"</td><td><a href="#no-sound">4. No sound</a></td></tr>
+    </table>
+
+    <h3>The machine</h3>
+    <ul>
+        <li>Dell desktop PC with an AMD processor, NVIDIA nForce chipset and ATI Radeon HD 2400 XT</li>
+        <li>SigmaTel High Definition Audio (<code>HDAUDIO\FUNC_01&amp;VEN_8384&amp;DEV_7690&amp;SUBSYS_102801EC</code>)</li>
+        <li>Windows XP Embedded, Service Pack 3</li>
+        <li>Raw Thrills I/O board, connected by USB</li>
+        <li>What appears to be the security dongle, in line on the parallel port</li>
+        <li>The original monitor had already been replaced with an LCD</li>
+    </ul>
+
+    <h3>Safety</h3>
+    <ul>
+        <li>Unplug the cabinet before touching any wiring. The transformer area has exposed terminals that may carry wall voltage.</li>
+        <li>If your cabinet still has a tube (CRT) monitor, stay away from its chassis and the thick high-voltage wire. It can hold a lethal charge even when unplugged.</li>
+        <li>Do not open the PC's power supply.</li>
+        <li>Photograph every cable before you unplug it, and do not lose the dongle.</li>
+    </ul>
+
+    <h3 id="battery-bios">1. Battery and BIOS</h3>
+    <ol>
+        <li>Unplug the cabinet and replace the <strong>CR2032</strong> on the Dell motherboard.</li>
+        <li>Plug in a USB keyboard, power on and press <strong>F2</strong>.</li>
+        <li>Set the following. The names may vary:
+            <table>
+                <tr><th>Setting</th><th>Value</th></tr>
+                <tr><td>Date and time</td><td>Current</td></tr>
+                <tr><td>Diskette Drive</td><td>Off</td></tr>
+                <tr><td>Keyboard Errors</td><td>Do Not Report</td></tr>
+                <tr><td>AC Recovery</td><td>On</td></tr>
+            </table>
+        </li>
+        <li>Press <strong>Esc</strong> and choose <strong>Save/Exit</strong>.</li>
+    </ol>
+    <p>
+    AC Recovery makes the PC turn on as soon as it gets power. The cabinet needs this, because the PC's front power button is not connected (see <a href="#power-on">section 3</a>). "Diskette drive 0" is the floppy drive, not the hard drive, so that message is harmless.
+    </p>
+    <p>
+    <strong>Newer cabinets:</strong> the manual for Raw Thrills' later <i>Fast &amp; Furious</i> cabinet warns you not to enter the BIOS at all. Check the manual for your exact model first.
+    </p>
+
+    <h3 id="game-start">2. Game does not start</h3>
+    <p>
+    Windows loaded, but it stayed on the desktop. The "Loading... Please Wait" picture is only the wallpaper.
+    </p>
+    <p>
+    The game program is <code>C:\WINDOWS\system32\sdaemon.exe</code>, but it has to be started <strong>from the game folder</strong>, <code>C:\rawart</code>. Started from anywhere else, it complains that <code>granny2.dll</code> is missing. The file is not missing, so do not download one.
+    </p>
+    <p>
+    Open <code>cmd</code> and run:
+    </p>
+<pre><code>cd /d C:\rawart
+C:\WINDOWS\system32\sdaemon.exe</code></pre>
+    <p>
+    To start it automatically, I put those two lines in a file called <code>game.bat</code> here:
+    </p>
+<pre><code>C:\Documents and Settings\All Users\Start Menu\Programs\Startup\game.bat</code></pre>
+    <p>
+    I never found out how the game was originally launched, or why that stopped working. If you know, please <a href="../../contact.html">get in touch</a>.
+    </p>
+    <p>
+    <strong>To reach the desktop without starting the game,</strong> hold <strong>Shift</strong> while Windows shows its "personal settings" message. Holding it earlier did not work for me.
+    </p>
+
+    <h3 id="watchdog">3. Black screen</h3>
+    <p><strong>The watchdog</strong></p>
+    <p>
+    If the game stops running, the PC resets a couple of minutes later. I believe this is the cabinet's watchdog, which reboots the PC when it stops hearing from the game. <a href="https://forums.arcade-museum.com/threads/raw-thrills-pc-wiring-question.422167/">A technician on the KLOV forums describes how it works</a>.
+    </p>
+    <p>
+    <strong>Do not close the game or Alt+Tab out of it.</strong> Use the Shift trick above when you need the desktop.
+    </p>
+
+    <p id="power-on"><strong>PC will not turn on in the cabinet</strong></p>
+    <p>
+    This was the hard one. With the cabinet's power adapter removed, the PC booted fine from its front power switch. With the adapter in place, it would not boot at all.
+    </p>
+    <p>
+    The cause was the BIOS power-on setting. The PC was set to start only from the power button on the front of the Dell. In the cabinet, that button does nothing: the adapter on the motherboard's power connector, which also powers the Raw Thrills I/O board, does not wire it up. The PC has to turn on by itself when the cabinet switch gives it power.
+    </p>
+    <p>
+    The fix is to set <strong>AC Recovery</strong> to <strong>On</strong> (see <a href="#battery-bios">section 1</a>), so the PC turns on whenever power comes back. If it still does not start, reseat the 24-pin power adapter inside the PC and the white Molex plug on its back bracket.
+    </p>
+    <p>
+    <strong>Testing the PC by itself:</strong> the cabinet uses an adapter between the Dell power supply and the motherboard. With the cabinet plug disconnected, the PC would not start. To test it on a bench, unplug the adapter and connect the power supply directly to the motherboard. Put the adapter back afterward, because it also powers the I/O board.
+    </p>
+
+    <h3 id="no-sound">4. No sound</h3>
+    <p><strong>Symptoms</strong></p>
+    <ul>
+        <li>No sound from the cabinet, or from headphones in the PC's green jack</li>
+        <li><code>sndvol32</code> says "There are no active mixer devices available"</li>
+        <li>Device Manager says the SigmaTel device is working properly</li>
+        <li><code>net start sysaudio</code> and <code>net start wdmaud</code> fail with <strong>System error 1058</strong></li>
+    </ul>
+    <p><strong>What seems to have happened</strong></p>
+    <p>
+    After the BIOS reset, the sound controller reported a different subsystem ID (<code>1F911028</code> instead of <code>1F951028</code>). Windows treated it as new hardware and installed a second copy of the SigmaTel device, and the old copy stayed behind as a hidden "ghost".
+    </p>
+    <p><strong>What fixed it</strong></p>
+    <ol>
+        <li>Start Windows without the game (hold <strong>Shift</strong>).</li>
+        <li>In <code>cmd</code>, open Device Manager so that it shows ghost devices:
+<pre><code>set devmgr_show_nonpresent_devices=1
+start devmgmt.msc</code></pre>
+        </li>
+        <li>Choose <strong>View &gt; Show hidden devices</strong> and open <strong>Sound, video and game controllers</strong>.</li>
+        <li>If there are two SigmaTel entries, uninstall the <strong>faded</strong> one.</li>
+        <li>Uninstall the remaining <strong>SigmaTel High Definition Audio CODEC</strong> and restart. Windows reinstalls it by itself.</li>
+        <li>Run <code>sndvol32</code>. If you still get the mixer error, run the Dell audio installer that Raw Thrills left on the drive, then restart:
+<pre><code>C:\WINDOWS\system32\R132395\setup.exe</code></pre>
+        </li>
+        <li>When the volume sliders open, make sure nothing is muted, then start the game normally.</li>
+    </ol>
+    <p>
+    Do not run the installer straight after uninstalling the device. It stops with "Device Object not present". Restart first.
+    </p>
+    <p><strong>What did not fix it on its own</strong></p>
+    <ul>
+        <li>Restarting the Windows Audio service</li>
+        <li>Checking the <code>Drivers32</code> registry entries, which were correct</li>
+        <li>Re-registering <code>sysaudio</code>, <code>kmixer</code> and <code>wdmaud</code></li>
+        <li>Removing only the ghost device</li>
+        <li>Reinstalling only the sysaudio and wdmaud devices</li>
+    </ul>
+    <p>
+    I did some of these before the final fix, so I cannot rule out that they helped.
+    </p>
+
+    <h3>Back up the drive</h3>
+    <p>
+    The game lives on an old hard drive, so image it while it still works. The best option is a full disk image made on another computer with Clonezilla or <code>ddrescue</code>. Copying the files alone will not give you a bootable drive.
+    </p>
+    <p>
+    This copy of XP Embedded is missing some standard tools. <code>xcopy</code>, <code>sc</code>, <code>shutdown</code> and Event Viewer were not there, and batch files that redirected output to <code>NUL</code> failed.
+    </p>
+
+    <h3>Handy facts</h3>
+    <table>
+        <tr><th>Item</th><th>Value</th></tr>
+        <tr><td>Game folder</td><td><code>C:\rawart</code></td></tr>
+        <tr><td>Game program</td><td><code>C:\WINDOWS\system32\sdaemon.exe</code></td></tr>
+        <tr><td>Settings, audits and error log</td><td><code>D:\</code> (see <code>D:\errorlog.txt</code>)</td></tr>
+        <tr><td>Installed memory</td><td>1 GB</td></tr>
+        <tr><td>Power supply</td><td>Dell L280P-01 (part MH596)</td></tr>
+        <tr><td>USB HID device, possibly the I/O board</td><td><code>0483:0003</code></td></tr>
+        <tr><td>USB device labeled USBWD, probably the watchdog</td><td><code>0C70:0774</code></td></tr>
+    </table>
+
+    <h3>Links</h3>
+    <ul>
+        <li><a href="https://www.betsonparts.com/downloads/dl/file/id/134/the_fast_and_the_furious_drift.pdf">Drift operator's manual (Betson)</a></li>
+        <li><a href="https://forums.arcade-museum.com/threads/fast-and-furious-tokyo-drift.519300/">KLOV thread: Tokyo Drift with a bad CMOS battery</a></li>
+        <li><a href="https://www.techspot.com/community/topics/dell-latitude-d610-audio-not-working-sigmatel-9751.70173/">TechSpot thread: ghost devices and SigmaTel audio</a></li>
+    </ul>
+
+    <h3>What is next</h3>
+    <p>
+    I have not decided what comes next. One option is to replace the old PC with a modern Linux machine and write my own software for the cabinet's wheel, pedals and lights. The other is to mod the existing game, for example with new tracks or cars. If you have worked out the I/O board's USB messages or the game's file formats, please <a href="../../contact.html">get in touch</a>.
+    </p>
+    <p class="note">
+    These notes do not include any game files or drivers. The game and its trademarks belong to their owners.
+    </p>
+
+    </div>
+
+    <div class="spacer-120"></div>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <!-- WideAd -->
+    <ins class="adsbygoogle"
+        style="display:inline-block;width:728px;height:90px"
+        data-ad-client="ca-pub-4496939647071346"
+        data-ad-slot="7242507454"></ins>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+    <div class="spacer-40"></div>
+
+    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+    <input type="hidden" name="cmd" value="_donations" />
+    <input type="hidden" name="business" value="7H9DRMQQNF7JC" />
+    <input type="hidden" name="currency_code" value="USD" />
+    <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+    <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+    </form>
+
+    <div class="spacer-120"></div>
+
+    <p>&copy; 2026 Sky Hoffert</p>
+
+</body>
+</html>

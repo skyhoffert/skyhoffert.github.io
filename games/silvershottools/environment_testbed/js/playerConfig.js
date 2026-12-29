@@ -26,7 +26,7 @@ export const playerStats = {
   leanTilt: 0.18,
   leanSpeed: 6,
   leanClearance: 0.15,
-  lookSensitivity: 0.0022,
+  lookSensitivity: 0.0017,
   pitchLimit: Math.PI / 2 - 0.01, // radians - clamps how far up/down the camera can look, just under straight up/down
   interactRadius: 1.6, // meters - how far the player can reach to interact with something (see interaction.js)
   dropReach: 8, // meters - how far a drag-out-of-inventory drop (see inventory.js's ejectItemToWorld()) can raycast to find somewhere to land
@@ -63,6 +63,12 @@ export const playerStats = {
     // explosively instead of settling. Roughly "closes this fraction of the remaining
     // orientation gap per second" - lower = looser/laggier follow, higher = snappier.
     rotFollowSpeed: 6,
+  },
+  // throw.js: G throws whatever's in a hand - a carried prop or an inventory-wielded item.
+  throw: {
+    speed: 7, // m/s along the look direction
+    upward: 1.5, // m/s of extra lift on top, so a throw arcs instead of flying dead flat
+    spin: 8, // rad/s end-over-end tumble given to a thrown wielded item (a carried prop keeps whatever spin it already had)
   },
   // wield.js: how an inventory-equipped item (camera-child viewmodel, no physics) is posed.
   // rotationX/Y/Z tilt in radians - Z (roll) mirrors between hands (handL gets the negated

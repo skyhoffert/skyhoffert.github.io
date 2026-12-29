@@ -73,6 +73,7 @@ export function pickUpObject(hand, obj) {
   const phys = physicsObjects.get(obj);
   if (phys) {
     phys.body.wakeUp(); // stays in the world and fully dynamic the whole time it's held
+    phys.held = true; // and is kept from sleeping until let go - see physics.js's stepPhysics()
     // Stops any twirl left over from before pickup (falling, thrown, bumped, ...) instead of
     // carrying it straight into your hand, and keeps suppressing new spin picked up from
     // bumping into things while carried - see dropHand() for the other half of this.
@@ -93,10 +94,31 @@ function dropHand(hand) {
   const held = hand === "left" ? heldLeft : heldRight;
   if (held) {
     const phys = physicsObjects.get(held.object);
-    if (phys) phys.body.angularDamping = DEFAULT_ANGULAR_DAMPING;
+    if (phys) {
+      phys.body.angularDamping = DEFAULT_ANGULAR_DAMPING;
+      phys.held = false;
+      phys.settleTimer = 0; // gets a full settle window to start falling before it can sleep again
+      phys.body.wakeUp();
+    }
   }
   if (hand === "left") heldLeft = null;
   else heldRight = null;
+}
+
+// Throws a hand-carried prop: same as letting go (see dropHand()), except the body's velocity
+// is replaced outright with velocity (a THREE.Vector3, world space) rather than keeping
+// whatever the hold spring happened to leave it with - see throw.js. False if that hand isn't
+// carrying anything.
+export function throwCarried(hand, velocity) {
+  const held = hand === "left" ? heldLeft : heldRight;
+  if (!held) return false;
+  const phys = physicsObjects.get(held.object);
+  if (phys) {
+    phys.body.wakeUp();
+    phys.body.velocity.set(velocity.x, velocity.y, velocity.z);
+  }
+  dropHand(hand);
+  return true;
 }
 
 const holdForward = new THREE.Vector3();

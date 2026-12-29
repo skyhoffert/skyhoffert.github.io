@@ -214,7 +214,13 @@ export function stepPhysics(dt) {
     // linear+angular threshold. body.sleep() forcibly zeroes angular velocity too and fully
     // excludes the body from integration/solving (see cannon-es's Body.integrate()), so once
     // forced asleep here the creep has nothing left to run on, however it was caused.
-    if (body.sleepState !== CANNON.Body.SLEEPING) {
+    // Never while hand-carried (phys.held - see hold.js): a held prop can sit perfectly still
+    // under the hold spring (e.g. while ctrl-rotating, when the camera isn't moving), and once
+    // asleep it ignores that spring entirely - hold.js adds to body.force directly, which
+    // doesn't wake a body the way applyForce() would - leaving it frozen in midair.
+    if (phys.held) {
+      phys.settleTimer = 0;
+    } else if (body.sleepState !== CANNON.Body.SLEEPING) {
       if (body.velocity.lengthSquared() < PROP_SETTLE_LINEAR_SPEED ** 2) {
         phys.settleTimer += dt;
         if (phys.settleTimer >= PROP_SETTLE_TIME) body.sleep();

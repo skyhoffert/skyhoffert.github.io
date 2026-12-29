@@ -19,7 +19,7 @@ import { mapLights } from "./map.js";
 // plain PCFShadowMap anyway; asking for PCFShadowMap directly gets the same result without the
 // warning.
 // mapSize values sized for constants.js's RENDER_HEIGHT (the game's internal render resolution,
-// upscaled with blocky pixelation - see scene.js's resize()), not a full-res display - a shadow
+// upscaled with blocky pixelation - see scene.js), not a full-res display - a shadow
 // map far sharper than the pixelated output it ends up in is wasted GPU cost.
 //
 // normalBias/bias scale inversely with mapSize (a coarser map has bigger texels, so needs a

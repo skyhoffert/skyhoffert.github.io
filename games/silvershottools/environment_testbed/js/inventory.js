@@ -595,6 +595,17 @@ function ejectItemToWorld(placement) {
   }
 }
 
+// Takes whatever's in a hand slot ("handL"/"handR", or "twoHand" for an item spanning both
+// cells) out of the inventory entirely, returning its full OBJ_ name, or null if that slot's
+// empty - for throw.js, which spawns it back into the world as a thrown prop.
+export function takeFromHand(slotId) {
+  const placement = handGrid.cells[cellIndex(handGrid, slotId === "handR" ? 1 : 0, 0)];
+  if (!placement) return null;
+  removePlacement(placement);
+  syncHandsFromGrid();
+  return placement.item.name;
+}
+
 // If the inventory closes (any way - I again, Esc, clicking Menu/Settings, ...) while an item
 // is mid-drag, there's no cell for it to land in, so it gets ejected into the world instead of
 // just vanishing - see setInventoryOpen() above.

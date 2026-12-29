@@ -124,12 +124,19 @@ export const PLAYER_STATS_URL = "assets/player.json";
 // radius, ...) - see worldConfig.js's setWorldStats(). Loaded the same way.
 export const WORLD_URL = "assets/world.json";
 
-// Internal render height, in pixels, for the game's low-res look - see scene.js's resize().
-// Width is derived each resize from the viewport's current aspect ratio (not a fixed pair like
-// 480x270) so the rendered image always fills the viewport without stretching; the "low res"
-// part comes from this being far below the viewport's actual CSS pixel height, then style.css's
-// image-rendering: pixelated upscaling it with blocky nearest-neighbor sampling instead of a blur.
-export const RENDER_HEIGHT = 360;
+// Internal render resolution, in pixels - the PS1's usual 320x240, fixed at its 4:3 rather than
+// following the viewport's shape. scene.js renders at exactly this size and style.css's #scene
+// rule scales it up to fit the viewport (object-fit: contain, so a wide window gets black bars
+// at the sides) with blocky nearest-neighbor sampling instead of a blur. The low resolution alone
+// isn't the whole look though - see psx.js for the vertex snapping that makes geometry jitter
+// against this pixel grid.
+export const RENDER_WIDTH = 320;
+export const RENDER_HEIGHT = 240;
+
+// PS1-style rendering quirks - see psx.js for what each one does and why.
+export const PSX_VERTEX_SNAP = true;
+export const PSX_COLOR_DITHER = true;
+export const PSX_NEAREST_TEXTURES = true;
 
 export const DEBUG_COLOR_STATIC = 0x00ff66;
 export const DEBUG_COLOR_DYNAMIC = 0xff8800;

@@ -15,7 +15,7 @@
   "leanTilt": 0.18,
   "leanSpeed": 6,
   "leanClearance": 0.15,
-  "lookSensitivity": 0.0022,
+  "lookSensitivity": 0.0017,
   "pitchLimit": 1.5608,
   "interactRadius": 1.4,
   "dropReach": 2,
@@ -40,6 +40,11 @@
     "maxForce": 900,
     "angularDamping": 0.99,
     "rotFollowSpeed": 6
+  },
+  "throw": {
+    "speed": 7,
+    "upward": 1.5,
+    "spin": 8
   },
   "wield": {
     "distance": 0.35,

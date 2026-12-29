@@ -26,6 +26,7 @@ import { updateAttacks } from "./attack.js";
 import { debugViewOn, updateDebugView } from "./debug.js";
 import { activeInteractable, updateInteractables } from "./interaction.js";
 import { startInventoryPickup } from "./inventory.js";
+import "./throw.js";
 import "./settings-ui.js";
 import "./wieldDebug.js";
 import "./menu.js";
@@ -79,6 +80,7 @@ function animate(t) {
   statsEl.textContent =
     `pos  ${camera.position.x.toFixed(1)}, ${camera.position.y.toFixed(1)}, ${camera.position.z.toFixed(1)}\n` +
     `look yaw ${((yaw * 180) / Math.PI).toFixed(0)}  pitch ${((pitch * 180) / Math.PI).toFixed(0)}\n` +
-    `fps  ${fpsSmoothed.toFixed(0)}`;
+    `fps  ${fpsSmoothed.toFixed(0)}\n` +
+    `res  ${canvas.width}x${canvas.height}`; // the internal render buffer, not the display - see scene.js
 }
 animate();

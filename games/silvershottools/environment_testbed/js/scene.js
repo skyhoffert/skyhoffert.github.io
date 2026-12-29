@@ -1,7 +1,8 @@
 import * as THREE from "three";
 import { worldStats } from "./worldConfig.js";
-import { viewport, canvas } from "./dom.js";
-import { RENDER_HEIGHT } from "./constants.js";
+import { canvas } from "./dom.js";
+import { RENDER_WIDTH, RENDER_HEIGHT } from "./constants.js";
+import { setPsxResolution } from "./psx.js";
 
 export const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x202020);
@@ -15,7 +16,7 @@ camera.position.set(0, 1.7, 0);
 // wielded items to it and have them actually render.
 scene.add(camera);
 
-// antialias off: pointless at RENDER_HEIGHT's low internal resolution (see resize() below) -
+// antialias off: pointless at the low internal resolution (see the setSize() call below) -
 // it'd just get blurred back out by the CSS upscale anyway, for a real perf cost.
 export const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
 // shadowMap.enabled/.type are set by graphicsSettings.js's applyShadowQuality() instead of
@@ -38,18 +39,13 @@ export function syncAmbientLight() {
   hemi.intensity = worldStats.ambientLightIntensity;
 }
 
-function resize() {
-  // Renders at a fixed RENDER_HEIGHT (not the viewport's actual CSS pixel size, and ignoring
-  // devicePixelRatio entirely) with width derived from the viewport's current aspect ratio, so
-  // the image always fills it without stretching - style.css's #scene rule then upscales that
-  // low-res buffer to the full display size with blocky nearest-neighbor sampling.
-  const aspect = viewport.clientWidth / viewport.clientHeight;
-  const h = RENDER_HEIGHT;
-  const w = Math.round(h * aspect);
-  renderer.setPixelRatio(1);
-  renderer.setSize(w, h, false);
-  camera.aspect = aspect;
-  camera.updateProjectionMatrix();
-}
-new ResizeObserver(resize).observe(viewport);
-resize();
+// Renders at a fixed RENDER_WIDTH x RENDER_HEIGHT (ignoring the viewport's actual CSS pixel size
+// and devicePixelRatio entirely) - style.css's #scene rule then scales that buffer up to fit the
+// viewport, letterboxed, with blocky nearest-neighbor sampling. The camera's aspect is the
+// buffer's own, not the viewport's, so the picture never stretches whatever the window shape.
+// Set once: nothing about the buffer depends on the window, so there's nothing to redo on resize.
+renderer.setPixelRatio(1);
+renderer.setSize(RENDER_WIDTH, RENDER_HEIGHT, false);
+setPsxResolution(RENDER_WIDTH, RENDER_HEIGHT); // vertex snapping has to round to this exact buffer's pixels, not the display's
+camera.aspect = RENDER_WIDTH / RENDER_HEIGHT;
+camera.updateProjectionMatrix();

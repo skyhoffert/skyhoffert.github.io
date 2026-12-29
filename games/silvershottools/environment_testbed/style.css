@@ -5,7 +5,7 @@ html, body {
 body {
   /* Monospace + dark background/light text everywhere, not just the viewport overlays, so the
      toolbar chrome around the game reads as one piece with its pixelated low-res look (see
-     scene.js's resize()/style.css's #scene) instead of a browser-default light page around a
+     scene.js's render size/style.css's #scene) instead of a browser-default light page around a
      dark game window. */
   font-family: ui-monospace, "Courier New", monospace;
   font-size: 15px;
@@ -56,8 +56,12 @@ body {
   width: 100%;
   height: 100%;
   outline: none;
-  /* Upscales the low-res render buffer (see scene.js's resize()/constants.js's RENDER_HEIGHT)
-     with blocky nearest-neighbor sampling instead of the browser's default blur. */
+  /* Scales the fixed 320x240 render buffer (see scene.js/constants.js's RENDER_WIDTH/HEIGHT) up
+     to the largest size that fits the viewport at its own 4:3, centered, with #viewport's black
+     background showing as bars around it - the element itself still fills the viewport, so
+     clicks for pointer lock land anywhere. Blocky nearest-neighbor sampling instead of the
+     browser's default blur. */
+  object-fit: contain;
   image-rendering: pixelated;
   image-rendering: -moz-crisp-edges;
 }

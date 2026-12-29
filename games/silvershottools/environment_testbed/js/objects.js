@@ -296,6 +296,25 @@ export function dropObjectOnSurface(fullName, hitPoint, hitNormal) {
   return instance;
 }
 
+// Spawns a fresh instance of a library template at a given world transform, already moving -
+// used by throw.js to turn an inventory-wielded viewmodel (which has no physics body of its
+// own, see wield.js) into a real world prop flying out of the hand it was sitting in.
+export function throwObject(fullName, position, quaternion, velocity, angularVelocity) {
+  const instance = cloneObjectTemplate(fullName);
+  if (!instance) return null;
+  instance.position.copy(position);
+  instance.quaternion.copy(quaternion);
+
+  scene.add(instance);
+  setupPhysicsObject(instance);
+  spawnedInstances.push(instance);
+
+  const { body } = physicsObjects.get(instance);
+  body.velocity.set(velocity.x, velocity.y, velocity.z);
+  body.angularVelocity.set(angularVelocity.x, angularVelocity.y, angularVelocity.z);
+  return instance;
+}
+
 // See menu.js's return-to-main-menu flow. Each instance's cannon-es body is torn down
 // separately by physics.js's resetPhysicsWorld() - this only handles the THREE side.
 export function resetSpawnedObjects() {
