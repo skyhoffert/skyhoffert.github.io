@@ -173,7 +173,7 @@ js/pages/*.js      one per page
 img/teams/         team icons
 img/emoji/         reaction emojis
 ```
-`supabase-js@2` from jsdelivr, no build step.
+`supabase-js` from `blog/lib`, no build step.
 
 Pages (hash routes, linkable):
 - **Standings** `#/standings` (home): SP, 1-2-3 record, recent three stars feed with owners tagged.

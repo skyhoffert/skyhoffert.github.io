@@ -1,10 +1,9 @@
 /*
 Backend for tag.
+Runs in Node.js for multiplayer, or inside the page for solo play (see tag.js).
 */
 
-const WebSocket = require("ws");
-
-const wss = new WebSocket.Server({ port: 5016 });
+function TagServer(wss) {
 
 //               red        green      blue       yellow     cyan       violet     orange
 const COLORS = ["#d41919", "#66de78", "#658deb", "#dbcd32", "#52e3e1", "#9655e6", "#f2b424"];
@@ -402,3 +401,10 @@ function Update() {
 setInterval(Update, 1000/updateRate);
 
 console.log("Running");
+
+}
+
+if (typeof require !== "undefined") {
+    const WebSocket = require("ws");
+    TagServer(new WebSocket.Server({ port: 5016 }));
+}

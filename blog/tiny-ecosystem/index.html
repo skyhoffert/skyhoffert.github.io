@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tiny Ecosystem</title>
+
+    <script src="pixi.min.js"></script>
+    <script src="viewport.js"></script>
+    <script defer src="page.js"></script>
+    <script defer src="controls.js"></script>
+
+    <style>
+    body, canvas {
+        position: absolute;
+        left: 0;
+        top: 0;
+        margin: 0;
+        padding: 0;
+    }
+    body { background: black; overflow: hidden; }
+    canvas { touch-action: none; }
+    #bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 0;
+        padding: 10px;
+        background: rgba(0, 0, 0, 0.75);
+        color: white;
+        font: 14px Verdana;
+    }
+    #bar a { color: white; margin-right: 10px; }
+    #bar button {
+        font: inherit;
+        color: white;
+        background: darkslategray;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin: 2px;
+        cursor: pointer;
+    }
+    #bar p { margin: 8px 0 0; color: #aaaaaa; }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div id="bar">
+        <a href="../">Back</a>
+        <button id="btn_run">Pause</button>
+        <button id="btn_step">Step (N)</button>
+        <button id="btn_add">Add creatures</button>
+        <span id="count"></span>
+        <p>Creatures act at random, eat grass, and starve without it. They cannot think yet, so they die out: add more any time. Drag to move, scroll or pinch to zoom.</p>
+    </div>
+</body>
+</html>

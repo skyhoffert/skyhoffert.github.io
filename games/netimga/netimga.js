@@ -24,7 +24,8 @@ var g = {
     wsConnected: false,
     frameCounter: 0,
     clientNum: -1,
-    ip: "100.16.230.232",
+    // Address of the multiplayer server. It is no longer running, so this is empty and the game is solo.
+    ip: "",
     port: "5019"
 };
 
@@ -43,14 +44,7 @@ g.stage = {
     "stars": []
 };
 
-g.ws = new WebSocket("ws://"+g.ip+":"+g.port);
-
-g.ws.addEventListener("open", function (event)
-{
-    g.ws.send(JSON.stringify({"type": "connect"}));
-});
-
-g.ws.onmessage = function (message)
+function OnMessage(message)
 {
     let obj = JSON.parse(message.data);
     
@@ -63,10 +57,6 @@ g.ws.onmessage = function (message)
             g.ws.send(JSON.stringify({"type": "getStars"}));
             break;
         case "tock":
-            if (g.frameCounter % g.frameRate == 0)
-            {
-                console.log("Ping: " + (Date.now() - obj.timeSent) + " ms");
-            }
             g.stage.ships = obj.players;
             g.offX = obj.players[g.clientNum].x - g.gameWidth/2;
             g.offY = obj.players[g.clientNum].y - g.gameHeight/2;
@@ -80,27 +70,48 @@ g.ws.onmessage = function (message)
             console.log(obj);
             break;
     }
-};
+}
+
+function PlaySolo()
+{
+    document.getElementById("note").hidden = false;
+    g.ws = new SoloServer(OnMessage);
+    g.ws.send(JSON.stringify({"type": "connect"}));
+}
+
+if (g.ip === "")
+{
+    PlaySolo();
+}
+else
+{
+    g.ws = new WebSocket("ws://"+g.ip+":"+g.port);
+    g.ws.onopen = function () { g.ws.send(JSON.stringify({"type": "connect"})); };
+    g.ws.onmessage = OnMessage;
+    g.ws.onerror = function () { if (!g.wsConnected) { PlaySolo(); } };
+}
 
 window.onbeforeunload = function ()
 {
     g.ws.send(JSON.stringify({"type": "disconnect", "clientNum": g.clientNum}));
 }
 
-g.canvas.onmousemove = function (evt)
+g.canvas.onpointermove = function (evt)
 {
-    g.mouseX = Math.round(evt.x);
-    g.mouseY = Math.round(evt.y);
+    g.mouseX = Math.round(evt.offsetX);
+    g.mouseY = Math.round(evt.offsetY);
 }
 
-g.canvas.onmousedown = function (evt)
+g.canvas.onpointerdown = function (evt)
 {
+    g.canvas.onpointermove(evt);
+    g.canvas.setPointerCapture(evt.pointerId);
     g.mouseDown = evt.button == 0 ? true : false;
 }
 
-g.canvas.onmouseup = function (evt)
+g.canvas.onpointerup = g.canvas.onpointercancel = function (evt)
 {
-    g.mouseDown = evt.button == 0 ? false : true;
+    g.mouseDown = false;
 }
 
 function DrawStars()
@@ -131,6 +142,7 @@ function DrawShips()
         }
         
         g.ctx.strokeStyle = "white";
+        g.ctx.fillStyle = "white";
         g.ctx.beginPath();
         g.ctx.moveTo((g.stage.ships[i].x - g.offX + g.stage.ships[i].size * Math.cos(g.stage.ships[i].rot)) * g.pixelScale,
             (g.stage.ships[i].y - g.offY - g.stage.ships[i].size * Math.sin(g.stage.ships[i].rot)) * g.pixelScale);

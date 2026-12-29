@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2duni</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        canvas {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+        }
+    #note { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 10px; color: #aaaaaa;
+        font: 14px Verdana, sans-serif; text-align: center; }
+    #note a { color: #ffffff; }
+    </style>
+    <script defer src="const.js"></script>
+    <script defer src="util.js"></script>
+    <script defer src="2duni.js"></script>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <p id="note">A flat universe seen from the inside, with a map in the corner. W, A, S, D to move, Q and E to turn. <a href="../">Back</a></p>
+</body>
+</html>

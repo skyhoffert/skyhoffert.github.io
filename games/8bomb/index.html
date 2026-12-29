@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8Bomb</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+    body, html { margin: 0; padding: 0; overflow: hidden; background: #3D232B; height: 100%; }
+    canvas { position: absolute; left: 0; top: 0; touch-action: none; }
+    #touch { display: none; position: fixed; left: 0; right: 0; bottom: 0; padding: 12px;
+        justify-content: space-between; pointer-events: none; }
+    #touch div { display: flex; gap: 10px; }
+    #touch button { width: 68px; height: 68px; border-radius: 14px; border: 2px solid #DAC376;
+        background: rgba(0, 0, 0, 0.45); color: #DAC376; font: bold 15px monospace; pointer-events: auto;
+        touch-action: none; user-select: none; -webkit-user-select: none; }
+    @media (pointer: coarse) { #touch.playing { display: flex; } }
+    </style>
+    <script defer src="../../blog/lib/pixi-5.3.3.min.js"></script>
+    <script defer src="lib/matter-0.14.2.min.js"></script>
+    <script defer src="fmath.js"></script>
+    <script defer src="engine.js"></script>
+    <script defer src="server.js"></script>
+    <script defer src="menus.js"></script>
+    <script defer src="objects.js"></script>
+    <script defer src="local.js"></script>
+    <script defer src="index.js"></script>
+</head>
+<body>
+    <noscript>8Bomb needs JavaScript to run.</noscript>
+    <div id="touch">
+        <div><button data-key="a">&#9664;</button><button data-key="d">&#9654;</button></div>
+        <div><button data-key="e">Power</button><button data-key=" ">Jump</button></div>
+    </div>
+</body>
+</html>

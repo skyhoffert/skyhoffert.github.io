@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NetImGa</title>
+    <style>
+    body { background-color: black; overflow: hidden; margin: 0; padding: 0; }
+    .mainCanvas { width: 128px; height: 128px; background-color: #0f0f0f; display: block; margin: 0 auto; touch-action: none; }
+    #note { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 10px; color: #aaaaaa; font: 14px Verdana, sans-serif;
+        text-align: center; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <canvas id="mainCanvas" class="mainCanvas"></canvas>
+    <p id="note" hidden>Hold the mouse button (or your finger) to fly.<br>
+        The multiplayer server is no longer running, so the other ships fly themselves.</p>
+    <script src="solo.js"></script>
+    <script src="netimga.js"></script>
+</body>

@@ -291,7 +291,7 @@ class GameStage extends Stage {
                     LogTrace("Creature " + c.id + " wants to eat.");
 
                     let targ = c.GetTargetPos();
-                    if (this.blocks[targ.y][targ.x] == BLOCK_TYPES.GRASS) {
+                    if (this.blocks[targ.y] && this.blocks[targ.y][targ.x] == BLOCK_TYPES.GRASS) {
                         this.blocks[targ.y][targ.x] = BLOCK_TYPES.DIRT;
                         c.Eat();
                         c.food += this.level.food_per_eat;
@@ -301,11 +301,12 @@ class GameStage extends Stage {
 
                     LogTrace("Creature " + c.id + " wants to reproduce.");
 
-                    if (c.food > this.level.creature_reproduce_food) {
+                    let targ = c.GetTargetPos();
+                    let in_bounds = targ.x >= 0 && targ.x < this.width && targ.y >= 0 && targ.y < this.height;
+
+                    if (in_bounds && c.food > this.level.creature_reproduce_food) {
                         c.Reproduce();
                         c.food -= this.level.creature_reproduce_food;
-
-                        let targ = c.GetTargetPos();
 
                         let id = RandID();
                         this.creatures[id] = new Creature(id, targ.x, targ.y,

@@ -11,15 +11,15 @@ const MENU_BG = "#181818";
 const VERSION = "v0.3";
 const VALID_KEYS = ["a", "d", "w", "s", " ", "1", "2", "7", "8", "9"];
 
-var IP = "100.16.230.232";
+// Address of the multiplayer server. It is no longer running, so this is empty and the game is solo.
+var IP = "";
 var PORT = "5016";
 
 var canvas = document.getElementById("canvas");
 var context = canvas.getContext("2d");
 canvas.width = WIDTH;
 canvas.height = HEIGHT;
-canvas.style.width = "133vh";
-canvas.style.height = "100vh";
+canvas.style.width = "min(100vw, 133.33vh)";
 
 var players = [];
 var walls = [];
@@ -41,7 +41,14 @@ function DrawMenu() {
     
     context.font = "12px Verdana";
     context.fillStyle = "white";
-    context.fillText(""+ping+" ms", GAME_WIDTH+4, HEIGHT-10);
+    context.fillText(solo ? "solo" : ""+ping+" ms", GAME_WIDTH+4, HEIGHT-10);
+
+    if (solo) {
+        context.fillStyle = "#dbcd32";
+        context.fillText("The multiplayer server is no longer", GAME_WIDTH+8, 115);
+        context.fillText("running, so you have the room to", GAME_WIDTH+8, 131);
+        context.fillText("yourself. Have a bounce around!", GAME_WIDTH+8, 147);
+    }
     
     context.fillStyle = "white";
     context.font = "bold 36px Verdana";
@@ -214,6 +221,11 @@ function Draw() {
 
 function Update() {
     if (ws.readyState === WebSocket.OPEN && clientNum !== -1) {
+        // Resetting the lobby removes everyone. Alone, just walk back in.
+        if (solo && Date.now() - lastTock > 500) {
+            lastTock = Date.now();
+            ws.send(JSON.stringify({"type": "connect"}));
+        }
         ws.send(JSON.stringify({type:"tick", timeSent:Date.now(), keys:keys, clientNum:clientNum}));
     }
 }
@@ -224,25 +236,31 @@ var clientNum = -1;
 var pingCounter = 0;
 var pingTotal = 0;
 var ping = 0;
-var ip = "localhost";
-ip = IP; // Comment out when in dev.
+var solo = false;
+var lastTock = Date.now();
 var keys = {a:false, d:false};
-var ws = new WebSocket("ws://"+ip+":"+PORT);
+var ws = null;
 
-setInterval(Update, 1000/UR);
+// Runs the backend in this page. This stands in for the WebSocket, and calls the backend directly.
+function SoloSocket() {
+    let backendGets = null;
+    let toPage = {
+        on: function (name, f) { if (name === "message") { backendGets = f; } },
+        send: function (msg) { OnMessage({data: msg}); },
+    };
+    TagServer({on: function (name, f) { f(toPage); }});
 
-ws.addEventListener("error", function (err) {
-    if (ip !== IP) {
-        ws = new WebSocket("ws://"+IP+":"+PORT);
-        ip = IP;
-    }
-});
+    this.readyState = WebSocket.OPEN;
+    this.send = function (msg) { backendGets(msg); };
+}
 
-ws.addEventListener("open", function (event) {
+function PlaySolo() {
+    solo = true;
+    ws = new SoloSocket();
     ws.send(JSON.stringify({"type": "connect"}));
-});
+}
 
-ws.onmessage = function (message) {
+function OnMessage(message) {
     let obj = JSON.parse(message.data);
     
     switch (obj.type) {
@@ -253,6 +271,7 @@ ws.onmessage = function (message) {
             console.log("Successfully connected as client " + clientNum + ".");
             break;
         case "tock":
+            lastTock = Date.now();
             if (pingCounter === UR) {
                 ping = Math.round(pingTotal / pingCounter);
                 pingTotal = 0;
@@ -282,7 +301,18 @@ ws.onmessage = function (message) {
             console.log(obj);
             break;
     }
-};
+}
+
+if (IP === "") {
+    PlaySolo();
+} else {
+    ws = new WebSocket("ws://"+IP+":"+PORT);
+    ws.onopen = function () { ws.send(JSON.stringify({"type": "connect"})); };
+    ws.onmessage = OnMessage;
+    ws.onerror = function () { if (!wsConnected) { PlaySolo(); } };
+}
+
+setInterval(Update, 1000/UR);
 
 window.onbeforeunload = function () {
     if (ws) {
