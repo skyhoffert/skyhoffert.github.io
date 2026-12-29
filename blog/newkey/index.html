@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Key — Alternative Keyboard Lab</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <p class="back"><a href="../../blog.html">Back</a></p>
+
+  <header>
+    <h1>New Key</h1>
+    <p class="subtitle">A test bench for alternative text-entry schemes: small key sets, tree-based letter selection.</p>
+  </header>
+
+  <section class="panel">
+    <div class="layout-row">
+      <label for="layoutSelect">Layout</label>
+      <select id="layoutSelect"></select>
+    </div>
+    <p id="layoutDescription" class="layout-description"></p>
+  </section>
+
+  <section class="panel">
+    <label id="outputLabel">Output</label>
+    <div id="output" class="output-display" role="textbox" aria-readonly="true" aria-labelledby="outputLabel">
+      <span id="outputPlaceholder" class="output-placeholder">Typed text appears here…</span>
+      <span id="outputTextEl" class="output-text"></span><span id="outputCursor" class="cursor" aria-hidden="true"></span>
+    </div>
+    <div id="stats" class="stats"></div>
+  </section>
+
+  <section class="panel">
+    <div class="path-row">
+      <span class="path-label">Status:</span>
+      <span id="breadcrumb" class="breadcrumb">(start)</span>
+      <button id="cancelBtn" class="link-btn" title="Escape">Reset (Esc)</button>
+      <span id="shiftIndicator" class="shift-indicator" title="Shift armed">⇧ Shift</span>
+    </div>
+    <div id="keypad" class="keypad"></div>
+    <p id="inputHint" class="hint"></p>
+  </section>
+
+  <details class="panel">
+    <summary>How this works</summary>
+    <ul>
+      <li>Each layout uses a small set of keys differently — some are trees (press a key to enter a group, keep pressing to narrow down to a letter), others page through groups and use modifier buttons to jump between sections. See the description above the layout picker for specifics.</li>
+      <li>Tree layouts preview everything reachable beneath each button, so you can navigate without memorizing anything.</li>
+      <li>Symbols and numbers are generally nested a bit deeper or further along since they're used less often than letters.</li>
+      <li><strong>Esc</strong> (or the Reset link) abandons any pending input and returns to the layout's starting point.</li>
+    </ul>
+  </details>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

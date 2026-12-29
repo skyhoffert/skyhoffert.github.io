@@ -151,6 +151,15 @@ canvas {
   left: 140px;
 }
 
+#a_back {
+  position: absolute;
+  left: 145px;
+  top: 13px;
+  z-index: 2;
+  color: white;
+  font-size: 14px;
+}
+
 .btn_help_class {
   padding-left: 5px;
   padding-right: 5px;

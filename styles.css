@@ -129,3 +129,42 @@ strong { font-size: 20px; }
 #finalButton { color: black; }
 #finalButton:hover { font-size: 70px; }
 #noHover { font-size: 70px; }
+
+/* Donate button: some pages restyle every input, so pin its size here. */
+input[type="image"] { width: 147px; float: none; margin: 0; }
+.footer-donate { margin: 0; }
+.footer-donate input[type="image"] { width: 120px; }
+.footer-note {
+    font-size: 16px;
+    color: #888888;
+    margin: 8px 0 0;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Phones and narrow windows */
+@media (max-width: 700px) {
+    html { padding: 0; }
+    body { padding: 16px; overflow-wrap: break-word; }
+
+    h1 { font-size: 36px; }
+    button { font-size: 36px; }
+    button:hover, #finalButton:hover, #noHover { font-size: 36px; }
+    button p, button:hover p { font-size: 15px; }
+    button img, button:hover img { height: 48px; }
+    .tag, .tag:hover { font-size: 12px; }
+    .tag { margin-bottom: 4px; }
+
+    /* !important: some demos set their canvas size inline or in their own styles */
+    canvas { max-width: 100% !important; height: auto !important; box-sizing: border-box; }
+    p img, body > img { max-width: 100%; height: auto; }
+    input, select { max-width: 100%; }
+
+    .grid-container { justify-content: center; }
+    .grid-container a { margin: 8px; }
+    .grid-container img, .grid-container img:hover { height: auto; max-width: 100%; max-height: 320px; }
+
+    .spacer-120 { height: 48px; }
+    .spacer-40 { height: 24px; }
+    .footer-note { font-size: 14px; }
+}

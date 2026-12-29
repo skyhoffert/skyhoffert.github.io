@@ -5,3 +5,6 @@ package-lock.json
 
 # Exam review room output (contains host keys)
 blog/examreview/test_room.txt
+
+# Blender automatic backups (.blend1, .blend2, ...)
+*.blend[0-9]*

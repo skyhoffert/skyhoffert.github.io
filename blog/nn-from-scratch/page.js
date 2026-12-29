@@ -1,7 +1,8 @@
 // Sky Hoffert
 
 // const WIDTH = Math.floor(window.innerWidth*7/8);
-const WIDTH = Math.floor(document.getElementById("heading").offsetWidth)
+// Never lay out narrower than 900; CSS scales the canvas down to fit phones.
+const WIDTH = Math.max(900, Math.floor(document.getElementById("heading").offsetWidth));
 const GAME_WIDTH = Math.floor(WIDTH/3);
 const GAME_HEIGHT = 300;
 const HEIGHT = GAME_HEIGHT*4;

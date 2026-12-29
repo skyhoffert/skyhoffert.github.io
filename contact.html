@@ -2,25 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sky Hoffert Personal Website</title>
-    <style>
-        * { font-family: Verdana; color: white; }
-        body, html { position: relative; margin: 0; padding: 20px; background-color: black; 
-            overflow-x: none; }
-        h1 { font-size: 100px; margin: 0px; }
-        a { margin: 0; padding: 0; }
-        button { position: relative; border: none; width: 100%; background-color: black; 
-            text-align: left; font-size: 70px; padding: 10px 0; transition: font-size 0.4s; }
-        button:hover { font-size: 100px; }
-        .spacer-20 { height: 20px; }
-        .spacer-40 { height: 40px; }
-        .spacer-120 { height: 120px; }
-        #finalButton { color: black; }
-        #finalButton:hover { font-size: 70px; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <a href="index_static.html"><p>Home</p></a>
+    <p><a href="index_static.html">Home</a></p>
     
     <div class="spacer-40"></div>
 
@@ -32,8 +19,15 @@
     <h3>Email: skyhoffert.contact@gmail.com</h3>
     
     <div class="spacer-120"></div>
-
-    <p>&copy; 2026 Sky Hoffert</p>
+    <div class="spacer-40"></div>
+    
+    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="footer-donate">
+    <input type="hidden" name="cmd" value="_donations" />
+    <input type="hidden" name="business" value="7H9DRMQQNF7JC" />
+    <input type="hidden" name="currency_code" value="USD" />
+    <input type="image" src="media/donate.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+    </form>
+    <p class="footer-note">&copy; 2026 Sky Hoffert &middot; No ads, ever. &middot; I will never track your personal information.</p>
 
 </body>
 </html>
